@@ -6,3 +6,4 @@ marathons/*/out/
 *.wav
 # Secrets
 .env
+__pycache__/
