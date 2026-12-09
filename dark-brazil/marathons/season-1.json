@@ -1,0 +1,6 @@
+{
+  "title": "Dark Brazil: Season 1 sleep marathon",
+  "_note": "Build once 6+ episodes are rendered: python pipeline/dbp.py marathon marathons/season-1.json",
+  "episodes": ["s01e01"],
+  "cut_next_time": true
+}

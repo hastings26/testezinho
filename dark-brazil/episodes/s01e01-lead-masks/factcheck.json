@@ -1,0 +1,66 @@
+{
+  "checked_at": "2026-12-09",
+  "method": "Red-team pass: every factual sentence in script.md mapped to a source. Where English and Portuguese accounts conflict, the script names the conflict instead of choosing a side. Period press is cited through the Portuguese Wikipedia article; the original scans have NOT yet been read (see open_items).",
+  "sources": [
+    {"id": "s1", "title": "Wikipedia (EN): Lead masks case", "url": "https://en.wikipedia.org/wiki/Lead_masks_case", "type": "secondary", "lang": "en"},
+    {"id": "s2", "title": "Wikipedia (PT): Mistério das máscaras de chumbo", "url": "https://pt.wikipedia.org/wiki/Mist%C3%A9rio_das_m%C3%A1scaras_de_chumbo", "type": "secondary", "lang": "pt"},
+    {"id": "s3", "title": "O Globo, 'Encontrados no Meio da Mata Dois Cadáveres Com Máscara de Chumbo', 22 Aug 1966", "url": "https://oglobo.globo.com/acervo/", "type": "press-archive", "lang": "pt", "accessed_via": "s2 citation; scan not yet read"},
+    {"id": "s4", "title": "O Globo, 'Delegado Encerra o Caso das Máscaras de Chumbo', 14 Sep 1966", "url": "https://oglobo.globo.com/acervo/", "type": "press-archive", "lang": "pt", "accessed_via": "s2 citation; scan not yet read"},
+    {"id": "s5", "title": "O Cruzeiro, 'O mistério das máscaras de chumbo', 12 Sep 1966 (Biblioteca Nacional Hemeroteca)", "url": "http://memoria.bn.gov.br/docreader/DocReader.aspx?bib=003581&pagfis=159567", "type": "press-archive", "lang": "pt", "accessed_via": "s2 citation; scan not yet read"},
+    {"id": "s6", "title": "Correio da Manhã, 'Caso das Máscaras só o Além resolve', 27 Oct 1966 (Biblioteca Nacional Hemeroteca)", "url": "http://memoria.bn.gov.br/DocReader/Hotpage/HotpageBN.aspx?bib=089842_07&pagfis=75989", "type": "press-archive", "lang": "pt", "accessed_via": "s2 citation; scan not yet read"},
+    {"id": "s7", "title": "Charles Bowen, 'The Mystery of the Morro do Vintem', Flying Saucer Review 13(2), March 1967", "url": "", "type": "secondary", "lang": "en", "accessed_via": "s1 citation"},
+    {"id": "s8", "title": "Brian Dunning, Skeptoid #398 (2014)", "url": "https://skeptoid.com/episodes/4398", "type": "secondary", "lang": "en", "accessed_via": "s1 citation"},
+    {"id": "s9", "title": "Linha Direta Justiça, 'Máscaras de Chumbo', TV Globo, 2004", "url": "", "type": "secondary", "lang": "pt", "accessed_via": "s1 and s2 citations"},
+    {"id": "s10", "title": "Aventuras na História (2019), 'Entre óvnis e drogas psicodélicas'", "url": "https://aventurasnahistoria.uol.com.br/noticias/reportagem/o-caso-das-mascaras-de-chumbo.phtml", "type": "secondary", "lang": "pt", "accessed_via": "s2 citation"},
+    {"id": "s11", "title": "General history: Rio–Niterói bridge opened 1974; Niterói was capital of Rio de Janeiro state until the 1975 merger", "url": "https://en.wikipedia.org/wiki/Niter%C3%B3i", "type": "secondary", "lang": "en", "cite_in_description": false}
+  ],
+  "claims": [
+    {"id": "c01", "text": "Bodies found on 20 August 1966 on Morro do Vintém, Niterói, by a young man flying a kite.", "status": "verified", "sources": ["s1", "s2"], "note": "20 Aug 1966 was a Saturday (calendar check). Some popular sites say 21 Aug: that is the recovery date per s1."},
+    {"id": "c02", "text": "The finder is named as Jorge da Costa Alves, 18.", "status": "attributed", "sources": ["s2"], "note": "Script attributes it to 'the Portuguese record'. EN sources say only 'a boy'."},
+    {"id": "c03", "text": "Victims: Manoel Pereira da Cruz and Miguel José Viana, electronics technicians from Campos dos Goytacazes.", "status": "verified", "sources": ["s1", "s2"]},
+    {"id": "c04", "text": "O Cruzeiro called them TV technicians.", "status": "attributed", "sources": ["s2", "s5"]},
+    {"id": "c05", "text": "They left Campos on 17 August 1966 saying they were going to São Paulo to buy work materials.", "status": "disputed-flagged", "sources": ["s1", "s2"], "note": "Destination 'São Paulo' only in PT source; script attributes it to the Portuguese accounts."},
+    {"id": "c06", "text": "They carried 2.3 million cruzeiros.", "status": "attributed", "sources": ["s2"], "note": "Script deliberately does not give a conversion or say whether money was missing: sources unclear."},
+    {"id": "c07", "text": "They arrived in Niterói by bus at about 14:30.", "status": "verified", "sources": ["s1", "s2"]},
+    {"id": "c08", "text": "They bought a raincoat or raincoats at a shop.", "status": "disputed-flagged", "sources": ["s1", "s2"], "note": "EN: coats (plural) at a shop. PT: one raincoat at a tools shop. Script presents both."},
+    {"id": "c09", "text": "They bought a bottle of water; the server noticed Miguel seemed nervous / kept checking his watch.", "status": "disputed-flagged", "sources": ["s1", "s2"], "note": "Venue (bar vs shop) and watch detail differ; script presents both."},
+    {"id": "c10", "text": "Bodies lay side by side, partly covered by grass, in suits and raincoats, wearing lead eye masks.", "status": "verified", "sources": ["s1", "s2"]},
+    {"id": "c11", "text": "No signs of violence or struggle.", "status": "verified", "sources": ["s1", "s2"]},
+    {"id": "c12", "text": "Masks were roughly shaped like glasses.", "status": "attributed", "sources": ["s2"]},
+    {"id": "c13", "text": "Items at scene: empty water bottle, packet with two wet towels, bus tickets, notebook with numbers and symbols.", "status": "verified", "sources": ["s1", "s2"], "note": "Bus tickets from PT only."},
+    {"id": "c14", "text": "Notebook symbols appear to be electronic valve reference codes.", "status": "attributed", "sources": ["s2"], "note": "EN calls the notebook esoteric. Script presents PT reading as 'more down to earth', attributed."},
+    {"id": "c15", "text": "Text of the note: 16:30 be at set location; 18:30 swallow capsule; after effect protect metals; await mask signal.", "status": "disputed-flagged", "sources": ["s1", "s2"], "note": "Two transcriptions differ (está/estar, cápsula/cápsulas). Script says so. Check facsimile in s5 before putting exact Portuguese on screen."},
+    {"id": "c16", "text": "Autopsy was late (weeks / about two months) and decomposition prevented toxicology; cause recorded as undetermined.", "status": "disputed-flagged", "sources": ["s1", "s2", "s9"], "note": "Timing differs; script gives both."},
+    {"id": "c17", "text": "Friend Élcio Correia Gomes; Manoel's father told O Cruzeiro that Élcio had done home-made explosive experiments with the men.", "status": "attributed", "sources": ["s2", "s5"], "note": "Named person: attributed to the father via the magazine, not stated as fact. Script also states he was reportedly in Campos that night and not a suspect in the deaths."},
+    {"id": "c18", "text": "Correio da Manhã (Oct 1966) published Élcio's statement that the men went to isolated places to take drugs.", "status": "attributed", "sources": ["s2", "s6"]},
+    {"id": "c19", "text": "Later accounts describe the men as 'scientific spiritualists'; police found mask-making materials and spiritualist books.", "status": "attributed", "sources": ["s1"], "note": "Script attributes to 'later English-language sources'."},
+    {"id": "c20", "text": "O Globo, 14 Sep 1966: Delegado Idovan Ferreira concluded a failed parapsychological experiment.", "status": "attributed", "sources": ["s2", "s4"]},
+    {"id": "c21", "text": "Case archived after three years.", "status": "attributed", "sources": ["s2"]},
+    {"id": "c22", "text": "O Cruzeiro reported Gracinda Barbosa Coutinho de Souza and her children saw an oval orange object with a red ring over the hill around 19:00 on 17 Aug.", "status": "attributed", "sources": ["s2", "s5"], "note": "Script explicitly frames it as a magazine report of a family's account."},
+    {"id": "c23", "text": "Charles Bowen covered the case in Flying Saucer Review, March 1967.", "status": "verified", "sources": ["s1", "s7"]},
+    {"id": "c24", "text": "Linha Direta Justiça made an episode 'Máscaras de Chumbo' in 2004.", "status": "verified", "sources": ["s1", "s2", "s9"]},
+    {"id": "c25", "text": "Skeptoid's Brian Dunning argues nothing requires an extraterrestrial explanation.", "status": "attributed", "sources": ["s8"], "note": "Paraphrase; listen to episode 398 to confirm framing before publish."},
+    {"id": "c26", "text": "No bridge between Rio and Niterói in 1966; Niterói was the state capital.", "status": "verified", "sources": ["s11"]},
+    {"id": "c27", "text": "'Vintém' is an old low-value coin.", "status": "verified", "sources": ["s11"], "note": "General Portuguese vocabulary (old 20-réis coin)."},
+    {"id": "c28", "text": "Case remains officially unsolved.", "status": "verified", "sources": ["s1", "s2"]}
+  ],
+  "conflicts": [
+    "Trip destination: PT says São Paulo; EN unspecified → attributed to Portuguese accounts.",
+    "Raincoats: one (PT) vs one each (EN) → both given.",
+    "Water: bar (EN) vs shop (PT); watch-checking only in EN → both given.",
+    "Autopsy timing: weeks (EN) vs ~two months (PT) → both given.",
+    "Note wording: two transcriptions → script says wording is disputed.",
+    "Notebook: esoteric (EN) vs valve codes (PT) → PT reading attributed.",
+    "Discovery date: 20 Aug (most) vs 21 Aug (some popular sites, recovery day) → 20 Aug used."
+  ],
+  "legal_review": [
+    {"person": "Manoel Pereira da Cruz and Miguel José Viana (deceased)", "risk": "Families may still be alive; drug-use theory could be hurtful.", "handling": "Drug theory is attributed to police and a friend's statement, never asserted. Closing chapter centres the families."},
+    {"person": "Élcio Correia Gomes", "risk": "Named in connection with explosives and drugs; may be alive.", "handling": "Every statement attributed to a dated publication; script stresses he was not with them and not presented as a suspect."},
+    {"person": "Gracinda Barbosa Coutinho de Souza", "risk": "UFO witness could be ridiculed.", "handling": "Neutral framing as a magazine report; no mockery."},
+    {"person": "Hamilton Bezani", "risk": "Some websites name him as confessing; not found in reliable sources.", "handling": "Deliberately omitted from the script."}
+  ],
+  "open_items": [
+    "Read the O Cruzeiro (12 Sep 1966) and Correio da Manhã (27 Oct 1966) scans on the Biblioteca Nacional Hemeroteca Digital to confirm c04, c15, c17, c18, c22 first-hand.",
+    "Find a facsimile of the note before showing the exact Portuguese on screen."
+  ]
+}

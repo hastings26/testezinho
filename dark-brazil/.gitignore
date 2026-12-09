@@ -1,0 +1,8 @@
+# Rendered media is large and reproducible: never commit it.
+episodes/*/out/
+marathons/*/out/
+*.mp3
+*.mp4
+*.wav
+# Secrets
+.env

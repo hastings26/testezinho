@@ -1,0 +1,51 @@
+{
+  "channel": {
+    "name": "Dark Brazil",
+    "tagline": "True dark cases from Brazil and Latin America, researched from Portuguese sources.",
+    "language": "en-GB",
+    "youtube_category": "ENTERTAINMENT",
+    "made_for_kids": false,
+    "ai_disclosure": true
+  },
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_name": "",
+    "voice_id": "",
+    "model_id": "eleven_multilingual_v2",
+    "stability": 0.55,
+    "similarity_boost": 0.8,
+    "style": 0.15,
+    "speed": 0.95,
+    "output_format": "mp3_44100_128"
+  },
+  "script_rules": {
+    "words_per_minute": 150,
+    "min_words": 2200,
+    "max_words": 4000,
+    "cold_open_max_seconds": 58,
+    "no_repeat_structure_window": 2,
+    "red_line_terms": ["dismember", "decapitat", "mutilat", "entrails", "disembowel", "gore", "torture in detail", "graphic"]
+  },
+  "render": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 25,
+    "crf": 23,
+    "preset": "veryfast",
+    "paragraph_pause_s": 0.55,
+    "chapter_pause_s": 1.4,
+    "ambient_bed_db": -32,
+    "music_bed_db": -24
+  },
+  "short": {
+    "width": 1080,
+    "height": 1920,
+    "end_card_seconds": 2.5,
+    "end_card_text": "FULL CASE ON THE CHANNEL"
+  },
+  "schedule": {
+    "timezone": "Europe/London",
+    "publish_day": "Thursday",
+    "publish_time": "19:00"
+  }
+}
