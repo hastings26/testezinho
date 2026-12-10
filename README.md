@@ -1,3 +1,12 @@
+## 🎙️ Dark Brazil — automated YouTube production pipeline
+
+[`dark-brazil/`](dark-brazil/README.md) is a research-to-render pipeline for a true dark-history
+channel about Brazil and Latin America: a 20-case backlog, a fact-check gate that blocks rendering,
+ElevenLabs narration with word-timed captions, ffmpeg rendering (long episode, vertical Short,
+thumbnails, sleep marathons) and a review page for human approval before Metricool schedules it.
+
+---
+
 ## ✂️ What is the purpose of life? — a paper-collage animation
 
 `purpose.html` is a ~54-second, whimsical, hand-drawn **paper-collage** short made in pure

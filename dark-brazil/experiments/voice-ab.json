@@ -1,0 +1,37 @@
+{
+  "_readme": "Voice A/B testing on YouTube Shorts.\n\nYouTube can A/B test thumbnails and titles, not audio. So each episode yields two Shorts\nfrom two different moments of the story, one per voice, and the pairing flips every\nepisode (balanced design): episode 1 cold-open=A / second-clip=B, episode 2 the reverse.\nThe long-form episode stays in the current narrator voice so the channel's identity is\nstable while the test runs.\n\n  dbp.py voice-ab s01e01     # render the pair, register them in experiments/voice-ab.json\n  dbp.py voice-report        # once metrics are filled in from YouTube Studio",
+  "shorts": [
+    {
+      "episode": "s01e01-lead-masks",
+      "clip": "cold-open",
+      "section": 0,
+      "voice": "david",
+      "voice_id": "BNgbHR0DNeZixGQVzloa",
+      "file": "episodes/s01e01-lead-masks/out/ab/short_cold-open_david.mp4",
+      "youtube_url": null,
+      "published": null,
+      "metrics": {
+        "views": null,
+        "stayed_pct": null,
+        "avg_pct_viewed": null,
+        "subs_gained": null
+      }
+    },
+    {
+      "episode": "s01e01-lead-masks",
+      "clip": "s05",
+      "section": 5,
+      "voice": "victor",
+      "voice_id": "U1nBX3lzKSM937PaYYfk",
+      "file": "episodes/s01e01-lead-masks/out/ab/short_s05_victor.mp4",
+      "youtube_url": null,
+      "published": null,
+      "metrics": {
+        "views": null,
+        "stayed_pct": null,
+        "avg_pct_viewed": null,
+        "subs_gained": null
+      }
+    }
+  ]
+}
