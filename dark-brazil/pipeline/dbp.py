@@ -3,7 +3,7 @@
 
   python pipeline/dbp.py check   s01e01 [--stage script|render|publish]
   python pipeline/dbp.py tts     s01e01 [--dry-run] [--force]
-  python pipeline/dbp.py render  s01e01 [--preview]
+  python pipeline/dbp.py render  s01e01 [--preview] [--until SECONDS]
   python pipeline/dbp.py short   s01e01
   python pipeline/dbp.py thumbs  s01e01
   python pipeline/dbp.py meta    s01e01
@@ -53,6 +53,7 @@ def main() -> None:
     ap.add_argument("--stage", default="render")
     ap.add_argument("--dry-run", action="store_true", help="silent placeholder narration, no ElevenLabs calls")
     ap.add_argument("--preview", action="store_true", help="fast 540p render")
+    ap.add_argument("--until", type=float, help="render only sections starting before N seconds (opening.mp4)")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--title", type=int, default=1)
     a = ap.parse_args()
@@ -79,7 +80,7 @@ def main() -> None:
             tts.build(ep, dry_run=a.dry_run, force=a.force)
     elif a.cmd == "render":
         if a.preview or gate(ep, "render"):
-            render.long_video(ep, preview=a.preview)
+            render.long_video(ep, preview=a.preview, until=a.until)
     elif a.cmd == "short":
         render.short_video(ep)
     elif a.cmd == "voice-ab":

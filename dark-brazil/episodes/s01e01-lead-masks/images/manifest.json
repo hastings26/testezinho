@@ -1,7 +1,63 @@
 {
   "_readme": "One entry per image. source: ai | archive | own. AI images get an on-screen 'Illustration' tag. Archive images need a credit and licence.",
-  "03-bus-station.png": {"source": "ai", "tool": "Figma generate_image (gpt-image-2.5-flare)", "prompt": "1966 small Brazilian coastal-town bus terminal, signs unreadable, travellers from behind, film grain"},
-  "04-hill-dusk.png": {"source": "ai", "tool": "Figma generate_image (gpt-image-2.5-flare)", "prompt": "1966 scrubby hill above a Brazilian coastal city at dusk, tall dry grass, footpath, bay below"},
-  "05-lead-masks-workbench.png": {"source": "ai", "tool": "Figma generate_image (gpt-image-2.5-flare)", "prompt": "two crude eye masks hand-cut from sheet lead on a 1960s electronics workbench"},
-  "07-orange-light.png": {"source": "ai", "tool": "Figma generate_image (gpt-image-2.5-flare)", "prompt": "night view through a 1960s window, orange oval light ringed with red above a dark hill"}
+  "00a-kite-climb.png": {
+    "source": "ai",
+    "tool": "Figma generate_image (gpt-image-2.5-flare)",
+    "prompt": "1966 teenage boy from behind climbing a grassy hill with a homemade kite, bay below"
+  },
+  "00b-kite-in-grass.png": {
+    "source": "ai",
+    "tool": "Figma generate_image (gpt-image-2.5-flare)",
+    "prompt": "homemade kite abandoned in tall grass on a hilltop, no people visible"
+  },
+  "00c-bottle-towels-note.png": {
+    "source": "ai",
+    "tool": "Figma generate_image (gpt-image-2.5-flare)",
+    "prompt": "evidence-style top-down: empty water bottle, packet of towels, folded note on grass"
+  },
+  "00d-the-note.png": {
+    "source": "ai",
+    "tool": "Figma generate_image (gpt-image-2.5-flare)",
+    "prompt": "torn lined notebook page with illegible pencil handwriting on grass"
+  },
+  "01a-night-light.png": {
+    "source": "ai",
+    "tool": "Figma generate_image (gpt-image-2.5-flare)",
+    "prompt": "1966 night sky over a hill, city glow, a single strange pale light"
+  },
+  "01b-newspapers.png": {
+    "source": "ai",
+    "tool": "Figma generate_image (gpt-image-2.5-flare)",
+    "prompt": "pile of 1960s newspapers and magazines on a desk, text blurred and illegible"
+  },
+  "01c-cane-fields.png": {
+    "source": "ai",
+    "tool": "Figma generate_image (gpt-image-2.5-flare)",
+    "prompt": "1960s sugar cane fields in northern Rio de Janeiro state, mill chimney"
+  },
+  "01d-police-archive.png": {
+    "source": "ai",
+    "tool": "Figma generate_image (gpt-image-2.5-flare)",
+    "prompt": "1960s police archive desk, typewriter, case folders, photographs face down"
+  },
+  "03-bus-station.png": {
+    "source": "ai",
+    "tool": "Figma generate_image (gpt-image-2.5-flare)",
+    "prompt": "1966 small Brazilian coastal-town bus terminal, signs unreadable, travellers from behind, film grain"
+  },
+  "04-hill-dusk.png": {
+    "source": "ai",
+    "tool": "Figma generate_image (gpt-image-2.5-flare)",
+    "prompt": "1966 scrubby hill above a Brazilian coastal city at dusk, tall dry grass, footpath, bay below"
+  },
+  "05-lead-masks-workbench.png": {
+    "source": "ai",
+    "tool": "Figma generate_image (gpt-image-2.5-flare)",
+    "prompt": "two crude eye masks hand-cut from sheet lead on a 1960s electronics workbench"
+  },
+  "07-orange-light.png": {
+    "source": "ai",
+    "tool": "Figma generate_image (gpt-image-2.5-flare)",
+    "prompt": "night view through a 1960s window, orange oval light ringed with red above a dark hill"
+  }
 }

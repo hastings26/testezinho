@@ -85,21 +85,35 @@ def mix_audio(narration_args: list[str], dur: float, dest: Path, fade_out: float
            "-t", f"{dur:.2f}", "-c:a", "aac", "-b:a", "192k", str(dest))
 
 
+XFADE_S = 1.2
+
+
 def _segment(images: list[Image.Image], overlays: list[tuple[Path, float, float]], dur: float,
              w: int, h: int, fps: int, enc: list[str], dest: Path, tmp: Path, zoom_in: bool) -> None:
     frames_total = max(1, round(dur * fps))
     per = [frames_total // len(images)] * len(images)
     per[-1] += frames_total - sum(per)
     args, fc = [], []
+    k = len(images)
+    # crossfade between stills: every clip but the last runs `xf` frames long, overlapping the next
+    xf = min(round(XFADE_S * fps), min(per) // 3) if k > 1 else 0
     for i, (im, nf) in enumerate(zip(images, per)):
         p = tmp / f"{dest.stem}_bg{i}.png"
         _cover(im, int(w * 1.2), int(h * 1.2)).save(p)
         args += ["-i", str(p)]
+        n = nf + (xf if i < k - 1 else 0)
         zin = zoom_in if i % 2 == 0 else not zoom_in
-        z = f"1+0.12*on/{nf}" if zin else f"1.12-0.12*on/{nf}"
-        fc.append(f"[{i}:v]zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={nf}:s={w}x{h}:fps={fps},setsar=1[b{i}]")
-    k = len(images)
-    fc.append("".join(f"[b{i}]" for i in range(k)) + f"concat=n={k}:v=1:a=0[bg]")
+        z = f"1+0.12*on/{n}" if zin else f"1.12-0.12*on/{n}"
+        fc.append(f"[{i}:v]zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={w}x{h}:fps={fps},setsar=1[b{i}]")
+    if xf:
+        last, acc = "b0", 0
+        for i in range(1, k):
+            acc += per[i - 1]
+            out = "bg" if i == k - 1 else f"x{i}"
+            fc.append(f"[{last}][b{i}]xfade=transition=fade:duration={xf / fps:.3f}:offset={acc / fps:.3f}[{out}]")
+            last = out
+    else:
+        fc.append("".join(f"[b{i}]" for i in range(k)) + f"concat=n={k}:v=1:a=0[bg]")
     last = "bg"
     for j, (png, a, b) in enumerate(overlays):
         idx = k + j
@@ -113,7 +127,8 @@ def _segment(images: list[Image.Image], overlays: list[tuple[Path, float, float]
            "-r", str(fps), *enc, str(dest))
 
 
-def long_video(ep: Path, preview: bool = False) -> Path:
+def long_video(ep: Path, preview: bool = False, until: float | None = None) -> Path:
+    """Render the episode. `until` (seconds) renders only the sections that start before it, to opening.mp4."""
     cfg = config()
     rc = cfg["render"]
     meta = load_json(ep / "episode.json")
@@ -125,11 +140,14 @@ def long_video(ep: Path, preview: bool = False) -> Path:
     tmp = od / "render_tmp"
     tmp.mkdir(exist_ok=True)
     secs = tl["sections"]
+    if until is not None:
+        secs = [s for s in secs if s["start"] < until]
+    total = secs[-1]["end"] + 1.0 if until is not None else tl["duration"]
     segs = []
     chapter_no = 0
     for n, s in enumerate(secs):
         start = 0.0 if n == 0 else s["start"]
-        end = secs[n + 1]["start"] if n + 1 < len(secs) else tl["duration"]
+        end = secs[n + 1]["start"] if n + 1 < len(secs) else total
         dur = end - start
         imgs = [Image.open(p) for p in _section_images(ep, s["index"])] or [
             visuals.background(int(w * 1.2), int(h * 1.2), f"{meta['id']}-{s['index']}",
@@ -179,14 +197,14 @@ def long_video(ep: Path, preview: bool = False) -> Path:
     video = tmp / "video.mp4"
     ffmpeg("-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(video))
     audio = tmp / "audio.m4a"
-    mix_audio(["-i", str(od / "narration.wav")], tl["duration"], audio)
-    final = od / ("preview.mp4" if preview else "final.mp4")
+    mix_audio(["-t", f"{total:.3f}", "-i", str(od / "narration.wav")], total, audio)
+    final = od / ("opening.mp4" if until is not None else "preview.mp4" if preview else "final.mp4")
     ffmpeg("-i", str(video), "-i", str(audio), "-map", "0:v", "-map", "1:a", "-c", "copy",
            "-movflags", "+faststart", "-shortest", str(final))
     # captions + chapters
     cs = subs.cues(tl["words"])
     subs.write_srt(cs, od / "captions.srt")
-    log(f"wrote {final.name} ({tl['duration'] / 60:.1f} min) and captions.srt ({len(cs)} cues)")
+    log(f"wrote {final.name} ({total / 60:.1f} min) and captions.srt ({len(cs)} cues)")
     return final
 
 
