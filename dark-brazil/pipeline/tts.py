@@ -166,3 +166,45 @@ def build(ep: Path, dry_run: bool = False, force: bool = False) -> dict:
     log(f"narration {t / 60:.1f} min, {len(words)} words, {chars} characters"
         + (" (DRY RUN: silent placeholder audio)" if dry_run else ""))
     return timeline
+
+
+def section_clip(ep: Path, section_index: int, voice_id: str, tag: str,
+                 max_paragraphs: int | None = None) -> tuple[Path, list[dict], float]:
+    """Voice one section with a specific voice (for voice A/B Shorts). Returns (wav, words, duration).
+
+    Cached under out/variants/<tag>/ so re-running costs no credits.
+    """
+    cfg = config()
+    vcfg = dict(cfg["voice"])
+    sc: Script = parse(ep / "script.md")
+    sec = sc.sections[section_index]
+    paras = sec.paragraphs[:max_paragraphs] if max_paragraphs else sec.paragraphs
+    vd = out_dir(ep) / "variants" / tag
+    vd.mkdir(parents=True, exist_ok=True)
+    import json
+    pieces, words, t = [], [], 0.0
+    gap = vd / "gap.wav"
+    if not gap.exists():
+        _silence(gap, cfg["render"]["paragraph_pause_s"])
+    for i, text in enumerate(paras):
+        wav = vd / f"s{section_index:02d}_{i:02d}.wav"
+        meta_f = wav.with_suffix(".words.json")
+        if not (wav.exists() and meta_f.exists()):
+            prev = paras[i - 1] if i else ""
+            nxt = paras[i + 1] if i + 1 < len(paras) else ""
+            mp3 = wav.with_suffix(".mp3")
+            log(f"TTS [{tag}] {section_index:02d}.{i:02d} ({len(text)} chars)")
+            al = _synth(text, prev, nxt, voice_id, vcfg, mp3)
+            ffmpeg("-i", str(mp3), "-ac", "1", "-ar", "44100", "-c:a", "pcm_s16le", str(wav))
+            meta_f.write_text(json.dumps(al))
+        words.extend(_words_from_alignment(json.loads(meta_f.read_text()), t))
+        pieces.append(wav)
+        t += duration(wav)
+        if i + 1 < len(paras):
+            pieces.append(gap)
+            t += cfg["render"]["paragraph_pause_s"]
+    lst = vd / f"s{section_index:02d}_concat.txt"
+    lst.write_text("".join(f"file '{p.resolve()}'\n" for p in pieces))
+    out = vd / f"s{section_index:02d}.wav"
+    ffmpeg("-f", "concat", "-safe", "0", "-i", str(lst), "-c:a", "pcm_s16le", str(out))
+    return out, words, t

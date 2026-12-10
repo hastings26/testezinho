@@ -56,5 +56,18 @@
     "timezone": "Europe/London",
     "publish_day": "Thursday",
     "publish_time": "19:00"
+  },
+  "voice_test": {
+    "_note": "Shorts-only A/B. Long-form keeps voice.voice_id until a winner is declared.",
+    "enabled": true,
+    "arms": {
+      "david": "BNgbHR0DNeZixGQVzloa",
+      "victor": "U1nBX3lzKSM937PaYYfk"
+    },
+    "decision": {
+      "min_shorts_per_voice": 6,
+      "min_views_per_voice": 5000,
+      "min_difference_points": 3
+    }
   }
 }

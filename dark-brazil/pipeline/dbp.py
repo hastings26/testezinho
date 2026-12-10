@@ -12,6 +12,8 @@
   python pipeline/dbp.py approve s01e01 --title 2
   python pipeline/dbp.py marathon marathons/season-1.json
   python pipeline/dbp.py next                                     # which backlog case is next
+  python pipeline/dbp.py voice-ab s01e01                          # two Shorts, two voices (A/B test)
+  python pipeline/dbp.py voice-report                             # read the A/B result
 """
 from __future__ import annotations
 
@@ -27,6 +29,7 @@ import meta as meta_mod  # noqa: E402
 import render  # noqa: E402
 import review  # noqa: E402
 import tts  # noqa: E402
+import voicetest  # noqa: E402
 from common import ROOT, episode_dir, load_json, log, require_tools, save_json  # noqa: E402
 
 
@@ -61,6 +64,9 @@ def main() -> None:
         for c in q[:3]:
             print(f"{c['priority']:>2}  {c['id']:<22} {c['sensitivity']:<6} {c['title']}")
         return
+    if a.cmd == "voice-report":
+        print(voicetest.report())
+        return
     if a.cmd == "marathon":
         render.marathon(Path(a.target).resolve())
         return
@@ -76,6 +82,8 @@ def main() -> None:
             render.long_video(ep, preview=a.preview)
     elif a.cmd == "short":
         render.short_video(ep)
+    elif a.cmd == "voice-ab":
+        voicetest.render_pair(ep)
     elif a.cmd == "thumbs":
         render.thumbnails(ep)
     elif a.cmd == "meta":

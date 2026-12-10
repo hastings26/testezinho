@@ -18,14 +18,41 @@
   "short_title": "Two men found with lead masks and a note that says 'wait for the signal'",
   "short_caption": "Niterói, Brazil, 1966. Two men, two lead masks, one note. Nobody knows how they died.",
   "thumbnail_texts": [
-    {"text": "Await the signal", "accent": "signal"},
-    {"text": "Two lead masks", "accent": "lead"},
-    {"text": "Unsolved since 1966", "accent": "1966"}
+    {
+      "text": "Await the signal",
+      "accent": "signal"
+    },
+    {
+      "text": "Two lead masks",
+      "accent": "lead"
+    },
+    {
+      "text": "Unsolved since 1966",
+      "accent": "1966"
+    }
   ],
   "hook": "In August 1966, a young man flying a kite above Niterói, Brazil, found two men lying side by side in the grass, wearing suits, raincoats and hand-made lead eye masks. Beside them was a note: a time, a capsule, and an instruction to wait for a signal. Nearly sixty years later, nobody knows how they died.",
   "description_body": "Online, the Lead Masks case (Caso das Máscaras de Chumbo) is usually told as a UFO story. In this episode we rebuild it from the Brazilian record instead: what the 1966 newspapers reported, what the police concluded, where the famous orange light came from, and the single fact every source agrees on.",
-  "tags": ["lead masks case", "máscaras de chumbo", "unsolved mystery", "Brazil true crime", "Niterói", "Morro do Vintém", "1966", "unexplained deaths", "dark history", "Dark Brazil"],
-  "hashtags": ["TrueCrime", "UnsolvedMysteries", "Brazil", "LeadMasks", "DarkBrazil"],
+  "tags": [
+    "lead masks case",
+    "máscaras de chumbo",
+    "unsolved mystery",
+    "Brazil true crime",
+    "Niterói",
+    "Morro do Vintém",
+    "1966",
+    "unexplained deaths",
+    "dark history",
+    "Dark Brazil"
+  ],
+  "hashtags": [
+    "TrueCrime",
+    "UnsolvedMysteries",
+    "Brazil",
+    "LeadMasks",
+    "DarkBrazil"
+  ],
   "sensitivity_note": "This episode discusses the deaths of two real men. It contains no graphic imagery.",
-  "approved": null
+  "approved": null,
+  "ab_clip_section": 5
 }

@@ -166,48 +166,56 @@ def long_video(ep: Path, preview: bool = False) -> Path:
 
 
 def short_video(ep: Path) -> Path:
+    """The main Short: the episode's cold open, in the episode's narrator voice."""
+    od = out_dir(ep)
+    tl = load_json(od / "timeline.json")
+    cold = next(s for s in tl["sections"] if s["kind"] == "cold_open")
+    return render_short(ep, od / "narration.wav", tl["words"], cold["start"], cold["end"], cold["index"], "short.mp4")
+
+
+def render_short(ep: Path, audio_src: Path, words: list[dict], start: float, end: float,
+                 section_index: int, out_name: str, label_text: str | None = None) -> Path:
+    """Vertical Short from any stretch of narration: audio_src[start:end] with word-timed captions."""
     cfg = config()
     sc = cfg["short"]
     meta = load_json(ep / "episode.json")
     od = out_dir(ep)
-    tl = load_json(od / "timeline.json")
-    cold = next(s for s in tl["sections"] if s["kind"] == "cold_open")
-    clip_end = min(cold["end"] + 0.3, cold["start"] + cfg["script_rules"]["cold_open_max_seconds"])
-    clip = clip_end - cold["start"]
+    clip_end = min(end + 0.3, start + cfg["script_rules"]["cold_open_max_seconds"])
+    clip = clip_end - start
     total = clip + sc["end_card_seconds"]
     w, h, fps = sc["width"], sc["height"], cfg["render"]["fps"]
-    tmp = od / "render_tmp"
-    tmp.mkdir(exist_ok=True)
+    tmp = od / "render_tmp" / Path(out_name).stem
+    tmp.mkdir(parents=True, exist_ok=True)
 
-    imgs = [Image.open(p) for p in _section_images(ep, cold["index"])] or [
-        visuals.background(int(w * 1.2), int(h * 1.2), f"{meta['id']}-short", _year(meta.get("short_label", "")),
-                           palette=meta.get("palette"))]
+    imgs = [Image.open(p) for p in _section_images(ep, section_index)] or [
+        visuals.background(int(w * 1.2), int(h * 1.2), f"{meta['id']}-short-{section_index}",
+                           _year(meta.get("short_label", "")), palette=meta.get("palette"))]
     label = tmp / "short_label.png"
     lab = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     from PIL import ImageDraw
     d = ImageDraw.Draw(lab)
     f = visuals.font("mono", 40)
-    text = meta.get("short_label", "TRUE CASE").upper()
+    text = (label_text or meta.get("short_label", "TRUE CASE")).upper()
     tw = d.textlength(text, font=f)
     d.rectangle(((w - tw) / 2 - 24, 210, (w + tw) / 2 + 24, 274), fill=(0, 0, 0, 200))
     d.text(((w - tw) / 2, 218), text, font=f, fill=visuals.BONE)
     lab.save(label)
     endc = tmp / "short_end.png"
-    visuals.title_card(w, h, meta.get("on_screen_title") or tl["title"], sc["end_card_text"]).save(endc)
+    visuals.title_card(w, h, meta.get("on_screen_title") or meta["title_options"][0], sc["end_card_text"]).save(endc)
 
     silent = tmp / "short_silent.mp4"
     enc = ["-c:v", "libx264", "-preset", cfg["render"]["preset"], "-crf", str(cfg["render"]["crf"]), "-pix_fmt", "yuv420p"]
     _segment(imgs, [(label, 0.0, clip), (endc, clip, total)], total, w, h, fps, enc, silent, tmp, zoom_in=True)
     ass = tmp / "short.ass"
-    subs.write_short_ass(tl["words"], ass, cold["start"], clip_end, w, h, "DejaVu Sans")
+    subs.write_short_ass(words, ass, start, clip_end, w, h, "DejaVu Sans")
     captioned = tmp / "short_captioned.mp4"
     ffmpeg("-i", str(silent), "-vf", f"ass={ass}", *enc, str(captioned))
     audio = tmp / "short_audio.m4a"
-    mix_audio(["-ss", f"{cold['start']:.3f}", "-t", f"{clip:.3f}", "-i", str(od / "narration.wav")], total, audio, 1.5)
-    out = od / "short.mp4"
+    mix_audio(["-ss", f"{start:.3f}", "-t", f"{clip:.3f}", "-i", str(audio_src)], total, audio, 1.5)
+    out = od / out_name
     ffmpeg("-i", str(captioned), "-i", str(audio), "-map", "0:v", "-map", "1:a", "-c", "copy",
            "-movflags", "+faststart", "-shortest", str(out))
-    log(f"wrote short.mp4 ({total:.1f}s)")
+    log(f"wrote {out_name} ({total:.1f}s)")
     return out
 
 

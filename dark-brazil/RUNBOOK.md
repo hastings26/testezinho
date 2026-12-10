@@ -41,6 +41,7 @@ cut or rewritten, then re-checked. Fill `legal_review` for every named person.
 ## 6. Produce
 ```bash
 python pipeline/dbp.py all <ep>          # narration, video, Short, thumbnails, metadata, review page
+python pipeline/dbp.py voice-ab <ep>     # while config voice_test.enabled: two Shorts, two voices
 ```
 Without an ElevenLabs credential, use `--dry-run --preview` and say so in the report.
 
@@ -61,5 +62,8 @@ Alex watches at 2×, reads the fact-check table and replies with either fixes or
 - Schedule with Metricool (`createScheduledPost`) using `out/youtube_payload.json`:
   long video at the configured publish slot, the Short 2 days earlier as the teaser.
   `isAiGeneratedContent` is always true.
+- Voice A/B: publish both A/B Shorts (same week, different days), and after 7 days copy views,
+  'stayed to watch' % and average % viewed from YouTube Studio into `experiments/voice-ab.json`.
+  Run `dbp.py voice-report`; when it names a winner, set `voice.voice_id` and `voice_test.enabled: false`.
 - Every 6 episodes, build a marathon (`marathons/*.json`) and a 3–4 case compilation.
 - Set backlog status to `published`.
