@@ -9,22 +9,31 @@
   },
   "voice": {
     "provider": "elevenlabs",
-    "voice_name": "",
-    "voice_id": "",
+    "voice_name": "David - Deep and Engaging Storyteller",
+    "voice_id": "BNgbHR0DNeZixGQVzloa",
     "model_id": "eleven_multilingual_v2",
-    "stability": 0.55,
+    "stability": 0.6,
     "similarity_boost": 0.8,
-    "style": 0.15,
+    "style": 0.2,
     "speed": 0.95,
     "output_format": "mp3_44100_128"
   },
   "script_rules": {
-    "words_per_minute": 150,
-    "min_words": 2200,
-    "max_words": 4000,
-    "cold_open_max_seconds": 58,
+    "words_per_minute": 115,
+    "min_words": 1800,
+    "max_words": 3000,
+    "cold_open_max_seconds": 75,
     "no_repeat_structure_window": 2,
-    "red_line_terms": ["dismember", "decapitat", "mutilat", "entrails", "disembowel", "gore", "torture in detail", "graphic"]
+    "red_line_terms": [
+      "dismember",
+      "decapitat",
+      "mutilat",
+      "entrails",
+      "disembowel",
+      "gore",
+      "torture in detail",
+      "graphic"
+    ]
   },
   "render": {
     "width": 1920,

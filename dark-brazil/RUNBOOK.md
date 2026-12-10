@@ -26,8 +26,8 @@ Read `channel/style-guide.md`. Pick a structure **not used in the last 2 episode
 (the gate enforces this). Pick the one that suits the case, not the easiest.
 
 ## 4. Write the script
-`episodes/<ep>/script.md` in the style-guide format: cold open under 58 seconds, 5–8 chapters,
-`## Next time` teasing the *next* backlog case (vague, no unverified facts), 2,200–4,000 words.
+`episodes/<ep>/script.md` in the style-guide format: cold open under 75 seconds (~140 words), 5–8 chapters,
+`## Next time` teasing the *next* backlog case (vague, no unverified facts), 1,800–3,000 words.
 Then write `episode.json` (copy the fields from `s01e01-lead-masks/episode.json`).
 
 ## 5. Red-team fact-check

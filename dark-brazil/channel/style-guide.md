@@ -35,7 +35,7 @@ The rules every script follows. The weekly run reads this before writing.
 # Episode title
 
 ## Cold open
-Narration paragraphs. This section becomes the Short (keep it under 58 seconds, ~140 words).
+Narration paragraphs. This section becomes the Short (keep it under 75 seconds, ~140 words).
 
 ## Chapter title | Place, date
 Narration paragraphs.
@@ -49,7 +49,7 @@ Narration paragraphs.
 Cliffhanger teaser for the next case (15–25 seconds).
 ```
 
-- Target length: 2,200–4,000 words (15–25 minutes at ~150 wpm).
+- Target length: 1,800–3,000 words (15–25 minutes at ~115 wpm with the slow narrator voice).
 - 5–8 chapters. Each chapter becomes a YouTube chapter marker automatically.
 - The last section is always `## Next time`.
 

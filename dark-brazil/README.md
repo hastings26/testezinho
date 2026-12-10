@@ -35,7 +35,7 @@ open episodes/s01e01-lead-masks/out/review.html
 ## The gates (enforced in code, not by promises)
 
 - **Script gate** (runs before any ElevenLabs credits are spent): cold open must fit a Short,
-  2,200–4,000 words, last section is a cliffhanger, red-line words flagged, and the
+  1,800–3,000 words, last section is a cliffhanger, red-line words flagged, and the
   **episode structure can't repeat any of the last 2 episodes**. That last rule is the guard
   against YouTube's "repetitive content" policy.
 - **Render gate:** `factcheck.json` must exist, with at least 10 claims, each with a valid source and a status of
