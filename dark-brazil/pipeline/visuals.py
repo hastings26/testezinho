@@ -79,7 +79,14 @@ def background(w: int, h: int, seed: str, ghost_text: str = "", palette: int | N
 
 
 def chapter_card(w: int, h: int, number: str, title: str, subtitle: str) -> Image.Image:
+    # soft dark scrim on the left so the title reads over bright photos
+    row = Image.new("L", (256, 1))
+    row.putdata([int(200 * max(0.0, 1 - x / 180) ** 1.3) for x in range(256)])  # dark left, clear by ~70% width
+    col = Image.new("L", (1, 256))
+    col.putdata([int(255 * min(1.0, max(0.0, (y / 255 - 0.25) / 0.35))) for y in range(256)])  # lower part only
+    alpha = ImageChops.multiply(row.resize((w, h), Image.BILINEAR), col.resize((w, h), Image.BILINEAR))
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    img.putalpha(alpha)
     d = ImageDraw.Draw(img)
     s = min(w, h) / 1080
     x = int(120 * s)

@@ -27,6 +27,28 @@ def _section_images(ep: Path, idx: int) -> list[Path]:
     return sorted(p for p in d.iterdir() if p.suffix.lower() in IMG_EXT and p.name.startswith(f"{idx:02d}"))
 
 
+def _image_tag_png(ep: Path, idx: int, w: int, h: int, tmp: Path) -> Path | None:
+    """If any image used for this section is AI-generated, return a corner 'Illustration' tag overlay."""
+    manifest = load_json(ep / "images" / "manifest.json", default={})
+    files = _section_images(ep, idx)
+    if not any(manifest.get(p.name, {}).get("source") == "ai" for p in files):
+        return None
+    out = tmp / f"tag_ai_{w}x{h}.png"
+    if not out.exists():
+        from PIL import ImageDraw
+        img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        s = min(w, h) / 1080
+        f = visuals.font("mono", int(22 * s))
+        text = "ILLUSTRATION · AI RECONSTRUCTION"
+        tw = d.textlength(text, font=f)
+        x, y = w - tw - int(48 * s), h - int(64 * s)
+        d.rectangle((x - 14 * s, y - 8 * s, x + tw + 14 * s, y + 34 * s), fill=(0, 0, 0, 150))
+        d.text((x, y), text, font=f, fill=(232, 226, 214, 210))
+        img.save(out)
+    return out
+
+
 def _cover(img: Image.Image, w: int, h: int) -> Image.Image:
     r = max(w / img.width, h / img.height)
     img = img.convert("RGB").resize((int(img.width * r) + 1, int(img.height * r) + 1), Image.LANCZOS)
@@ -144,6 +166,9 @@ def long_video(ep: Path, preview: bool = False) -> Path:
                     qc = tmp / f"quote{n}_{qi}.png"
                     visuals.quote_card(w, h, text).save(qc)
                     overlays.append((qc, a, b))
+        tag = _image_tag_png(ep, s["index"], w, h, tmp)
+        if tag:
+            overlays.insert(0, (tag, 0.0, dur))
         seg = tmp / f"seg{n:02d}.mp4"
         log(f"render section {n} '{s['title']}' {dur:.1f}s ({len(imgs)} image(s), {len(overlays)} overlay(s))")
         _segment(imgs, overlays, dur, w, h, fps, enc, seg, tmp, zoom_in=n % 2 == 0)

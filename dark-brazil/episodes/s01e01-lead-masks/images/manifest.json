@@ -1,0 +1,7 @@
+{
+  "_readme": "One entry per image. source: ai | archive | own. AI images get an on-screen 'Illustration' tag. Archive images need a credit and licence.",
+  "03-bus-station.png": {"source": "ai", "tool": "Figma generate_image (gpt-image-2.5-flare)", "prompt": "1966 small Brazilian coastal-town bus terminal, signs unreadable, travellers from behind, film grain"},
+  "04-hill-dusk.png": {"source": "ai", "tool": "Figma generate_image (gpt-image-2.5-flare)", "prompt": "1966 scrubby hill above a Brazilian coastal city at dusk, tall dry grass, footpath, bay below"},
+  "05-lead-masks-workbench.png": {"source": "ai", "tool": "Figma generate_image (gpt-image-2.5-flare)", "prompt": "two crude eye masks hand-cut from sheet lead on a 1960s electronics workbench"},
+  "07-orange-light.png": {"source": "ai", "tool": "Figma generate_image (gpt-image-2.5-flare)", "prompt": "night view through a 1960s window, orange oval light ringed with red above a dark hill"}
+}
